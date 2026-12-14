@@ -1,26 +1,250 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
+/* ---------------------------------------------------------------- TOKENS */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --black: #050505;
+  --panel: #0e0e0e;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --bone: #f1ece4;
+  --ash: #8a857e;
+  --signal: #ff5a1f;
+  --render-blue: #1a2bff;
+  --bronze: #b08a5e;
+  /* only inside light / 3D effects, never on flat UI */
+  --glow: linear-gradient(135deg, #2a5bff, #7b3cff, #ff4fd8);
+  --stage: var(--black);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-black: var(--black);
+  --color-panel: var(--panel);
+  --color-hairline: var(--hairline);
+  --color-bone: var(--bone);
+  --color-ash: var(--ash);
+  --color-signal: var(--signal);
+  --color-render: var(--render-blue);
+  --color-bronze: var(--bronze);
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-pop: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --ease-cut: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------------------------------------------------------------- BASE */
+html {
+  background: var(--black);
+  -webkit-text-size-adjust: 100%;
+}
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+body {
+  background: transparent;
+  color: var(--bone);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--signal);
+  color: var(--black);
+}
+:focus-visible {
+  outline: 1.5px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+img,
+video {
+  user-select: none;
+}
+
+/* The fixed stage behind everything. The Work reel hard-cuts it to Render Blue. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--stage);
+}
+.stage[data-cut="blue"] {
+  --stage: var(--render-blue);
+}
+
+/* Faint 6-column hairline grid */
+.hairline-grid {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+.hairline-grid > span {
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+}
+.hairline-grid > span:last-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ---------------------------------------------------------------- TYPE */
+@utility mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 400;
+}
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+@utility loud {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--bone);
+}
+@utility px-frame {
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+.strike {
+  position: relative;
+  display: inline-block;
+}
+.strike::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 54%;
+  height: 0.06em;
+  background: var(--signal);
+  transform-origin: left;
+  transform: scaleX(var(--strike, 1));
+}
+
+/* Link underline that draws in */
+.u-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-cut);
+}
+.u-link:hover,
+.u-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* ---------------------------------------------------------------- LIGHT TONE
+   The hero is paper-white. Inside it (and on the fixed chrome while it is on screen)
+   the tokens swap, so every existing utility (text-bone, bg-black, border-hairline…) just works. */
+.tone-light,
+html[data-tone="light"] .tone-aware {
+  --black: #f3f2ef;
+  --panel: #e8e6e1;
+  --bone: #111110;
+  --ash: #6a665f;
+  --hairline: rgba(17, 17, 16, 0.12);
+}
+.tone-light {
+  background: var(--black);
+  color: var(--bone);
+  color-scheme: light;
+}
+html[data-tone="light"] .tone-aware .glass,
+.tone-aware.glass {
+  border-color: rgba(17, 17, 16, 0.08);
+}
+
+/* the sticker cut-out ends at the photo's bottom edge: fade it into the page */
+.hero-cutout {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+/* ---------------------------------------------------------------- MARQUEE */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-speed, 40s) linear infinite;
+}
+.marquee[data-reverse] {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------------------------------------------------------------- PHOTO GRADES */
+.grade {
+  filter: saturate(0.85) contrast(1.12) brightness(0.82);
+}
+.duotone {
+  filter: grayscale(1) sepia(0.25) contrast(1.15) brightness(0.8);
+  transition: filter 0.6s var(--ease-cut);
+}
+.duotone:hover,
+.duotone:focus-within {
+  filter: none;
+}
+.vignette {
+  background: radial-gradient(120% 90% at 60% 35%, transparent 35%, rgba(5, 5, 5, 0.85) 80%, var(--black) 100%);
+}
+.glass {
+  background: color-mix(in oklab, var(--panel) 72%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* ---------------------------------------------------------------- LOADER */
+.loader-key {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 80px -20px rgba(255, 90, 31, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ---------------------------------------------------------------- MOTION OFF */
+html[data-motion="off"] .marquee {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) .marquee {
+    animation-play-state: paused;
+  }
+}
+
+/* Custom cursor only for fine pointers */
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button,
+  html.has-cursor [data-cursor] {
+    cursor: none;
+  }
 }

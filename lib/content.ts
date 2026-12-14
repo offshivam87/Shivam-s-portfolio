@@ -1,0 +1,165 @@
+/**
+ * Turns data/portfolio.ts into JSON-LD and Markdown (llms.txt, llms-full.txt, index.md),
+ * so search engines, AI crawlers and the page all read the same facts.
+ */
+import {
+  bts,
+  craft,
+  credits,
+  education,
+  experience,
+  journey,
+  origin,
+  person,
+  projects,
+  site,
+  sites,
+  socials,
+  stack,
+  vzualvibe,
+  work,
+  workflow,
+} from "@/data/portfolio";
+import { isTodo, shown } from "./show";
+
+const abs = (path: string) => new URL(path, site.url).toString();
+
+export function personJsonLd() {
+  const knowsAbout = [...craft.skills, ...Object.values(stack).flat()];
+  const graph = [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: person.name,
+      givenName: person.firstName,
+      familyName: person.lastName,
+      jobTitle: person.roles.join(", "),
+      description: person.summary,
+      image: abs("/images/hero-portrait.jpg"),
+      url: site.url,
+      email: `mailto:${person.email}`,
+      sameAs: socials.map((s) => s.href),
+      knowsAbout: Array.from(new Set(knowsAbout)),
+      homeLocation: { "@type": "Place", name: person.location },
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "Sikkim Professional University" },
+        { "@type": "EducationalOrganization", name: "Sheryians Coding School" },
+      ],
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        name: "Job Ready Cohort — Certificate of Completion",
+        recognizedBy: { "@type": "Organization", name: "Sheryians Coding School" },
+        dateCreated: "2025-12-11",
+      },
+      worksFor: { "@type": "Organization", name: vzualvibe.name, description: vzualvibe.intro },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: person.name,
+      description: site.description,
+      inLanguage: "en",
+      author: { "@id": `${site.url}/#person` },
+    },
+    ...work.map((w) => ({
+      "@type": "VideoObject",
+      name: w.title,
+      description: [w.brief, w.did].filter(Boolean).join(" "),
+      thumbnailUrl: abs(w.poster),
+      contentUrl: abs(w.video),
+      uploadDate: "2026-12-14", // TODO: replace with real publish dates when known
+      creator: { "@id": `${site.url}/#person` },
+    })),
+    ...sites
+      .filter((s) => s.live)
+      .map((s) => ({
+        "@type": "CreativeWork",
+        name: s.name,
+        description: s.description,
+        url: s.live,
+        creator: { "@id": `${site.url}/#person` },
+      })),
+  ];
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+export function llmsTxt() {
+  return `# ${person.name}
+
+> ${person.name} is a ${person.roles.join(", ").toLowerCase()} from ${person.location}. ${person.summary} About 2.5 years of video editing (agency roles and freelance), hundreds of videos edited, five live client websites, and founder of ${vzualvibe.name}, an online video and web agency. ${person.status}
+
+## Sections
+
+- [About / Origin](${site.url}/#origin): where I come from and why I do both editing and code
+- [The craft](${site.url}/#craft): editing skills, tools and numbers
+- [Video work](${site.url}/#work): reels, edits and motion design pieces
+- [Web projects](${site.url}/#code): live client websites, full-stack and AI projects, tech stack
+- [VzualVibe](${site.url}/#vzualvibe): my agency and its services
+- [Experience](${site.url}/#journey): roles, education and certification
+- [Contact](${site.url}/#contact): email and social links
+
+## Full content
+
+- [llms-full.txt](${site.url}/llms-full.txt): the whole portfolio as one Markdown file
+- [index.md](${site.url}/index.md): Markdown version of the homepage
+`;
+}
+
+export function fullMarkdown() {
+  const L: string[] = [];
+  L.push(`# ${person.name} — ${person.roles.join(", ")}`, "");
+  L.push(`> ${person.tagline}`, "");
+  L.push(person.summary, "");
+  L.push(`- Location: ${person.location}`);
+  L.push(`- Email: ${person.email}`);
+  socials.forEach((s) => L.push(`- ${s.label}: ${s.href}`));
+  L.push(`- Status: ${person.status}`, "");
+
+  L.push("## About", "", origin.body, "");
+
+  L.push("## Video editing & motion", "");
+  L.push(`Skills: ${craft.skills.join(", ")}.`, "");
+  L.push(`Tools: ${craft.tools.edit.join(", ")}.`, "");
+  L.push("### Selected work", "");
+  work.forEach((w) => {
+    const meta = [w.role, shown(w.client), w.platform, shown(w.year), shown(w.metric)].filter(Boolean).join(" · ");
+    L.push(`- **${w.title}** (${w.category === "motion" ? "motion design" : "edit"}, ${w.aspect.replace("/", ":")}) — ${meta}. ${w.did}`);
+  });
+  L.push("");
+
+  L.push("## Web development", "", "### Live client websites", "");
+  sites.forEach((s) => {
+    const links = [s.live && `[live](${s.live})`, s.repo && `[GitHub](${s.repo})`].filter(Boolean).join(" · ");
+    L.push(`- **${s.name}** — ${s.kind}. ${s.description} ${links}`);
+  });
+  L.push("", "### Full-stack & AI projects", "");
+  projects.forEach((p) => {
+    const links = [p.live && `[live](${p.live})`, p.repo && `[GitHub](${p.repo})`].filter(Boolean).join(" · ");
+    L.push(`- **${p.name}** — ${isTodo(p.description) ? "" : p.description} Stack: ${p.stack.join(", ")}. ${links}`);
+    p.bullets.forEach((b) => L.push(`  - ${b}`));
+  });
+  L.push("", "### Tech stack", "");
+  Object.entries(stack).forEach(([g, list]) => L.push(`- ${g}: ${list.join(", ")}`));
+  L.push("");
+
+  L.push(`## ${vzualvibe.name}`, "", vzualvibe.intro, "", `Mission: ${vzualvibe.mission}.`, "");
+  vzualvibe.services.forEach((s) => L.push(`- **${s.title}** — ${s.body}`));
+  L.push("");
+
+  L.push("## How I work", "");
+  workflow.forEach((s, i) => L.push(`${i + 1}. **${s.step}** — ${s.line}`));
+  L.push("");
+
+  L.push("## Experience", "");
+  experience.forEach((x) => {
+    L.push(`- **${x.role}, ${x.org}** (${[shown(x.from), x.to].filter(Boolean).join(" – ")}, ${x.place}) — ${x.body}`);
+  });
+  L.push("", "## Education & certification", "");
+  education.forEach((e) => L.push(`- **${e.title}**, ${e.org} — ${e.detail}`));
+  L.push("", "## What's next", "", journey.aspiration, "");
+  L.push(`Currently: ${journey.currently.join("; ")}.`, "");
+  L.push("## Contact", "", `${credits.cta.join(" ")} ${credits.note}`, "", `Email: ${person.email}`, "");
+  void bts;
+  return L.join("\n");
+}
