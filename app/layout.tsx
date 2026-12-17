@@ -61,15 +61,14 @@ export const metadata: Metadata = {
     canonical: "/",
     types: { "text/markdown": "/index.md" },
   },
+  // the share image comes from app/opengraph-image.jpg (a small JPEG, so WhatsApp shows it)
   openGraph: {
-    type: "profile",
+    type: "website",
     locale: site.locale,
     url: "/",
-    siteName: person.name,
+    siteName: `${person.name} · VzualVibe`,
     title: site.title,
     description: site.description,
-    firstName: person.firstName,
-    lastName: person.lastName,
   },
   twitter: {
     card: "summary_large_image",
@@ -77,7 +76,15 @@ export const metadata: Metadata = {
     description: site.description,
   },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1 },
-  other: { "profile:links": socials.map((s) => s.href).join(" ") },
+  category: "Video editing and web development",
+  other: {
+    "profile:links": socials.map((s) => s.href).join(" "),
+    // local search hints
+    "geo.region": site.geo.region,
+    "geo.placename": site.geo.city,
+    "geo.position": `${site.geo.lat};${site.geo.lng}`,
+    ICBM: `${site.geo.lat}, ${site.geo.lng}`,
+  },
 };
 
 export const viewport: Viewport = {

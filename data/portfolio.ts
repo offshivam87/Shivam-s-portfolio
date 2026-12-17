@@ -6,25 +6,32 @@
  */
 
 export const site = {
-  // TODO: set your real domain (also set NEXT_PUBLIC_SITE_URL on Vercel).
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shivam-mishra.vercel.app",
-  title: "Shivam Mishra — Full-Stack Developer, Video Editor & Motion Designer",
+  // The live address. Every share preview, canonical link and sitemap entry is built from it.
+  // When the custom domain is ready, change it here (or set NEXT_PUBLIC_SITE_URL on Vercel).
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shivam-s-portfolio-smoky.vercel.app",
+  // ~60 characters: what Google shows as the blue link
+  title: "Shivam Mishra | Video Editor & Website Developer in Gorakhpur",
   shortTitle: "Shivam Mishra",
+  // ~155 characters: the grey text under the link, and the WhatsApp/LinkedIn preview text
   description:
-    "Shivam Mishra is a video editor, motion designer and MERN / Next.js full-stack developer from Gorakhpur, India. 2.5+ years of editing, 4 live client websites, founder of VzualVibe.",
+    "Video editor and website developer in Gorakhpur, UP. Reels, YouTube edits, motion graphics and fast websites for brands in India and abroad. Founder of VzualVibe.",
   keywords: [
+    "video editor in Gorakhpur",
+    "video editing Gorakhpur",
+    "website developer in Gorakhpur",
+    "website design Gorakhpur",
+    "web development company Gorakhpur",
+    "reels editor Gorakhpur",
+    "YouTube video editor India",
+    "motion graphics designer India",
+    "Next.js developer India",
+    "social media marketing Gorakhpur",
     "Shivam Mishra",
-    "video editor",
-    "motion designer",
-    "full-stack developer",
-    "MERN developer",
-    "Next.js developer",
-    "Gorakhpur",
     "VzualVibe",
-    "reels editor",
-    "portfolio",
   ],
   locale: "en_IN",
+  /** for local search: where the work is based */
+  geo: { region: "IN-UP", city: "Gorakhpur", lat: 26.7606, lng: 83.3732 },
 };
 
 export const person = {
@@ -587,7 +594,7 @@ export const credits = {
   ],
   cta: ["Let's make", "the next one."],
   note: "Got a video or a website in mind? Say hi.",
-  footer: "Made in Gorakhpur with code & cuts",
+  footer: "Video editor & website developer · Gorakhpur, India",
   year: 2026,
 };
 
