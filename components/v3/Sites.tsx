@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/animation/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/animation/gsap";
 import { sites, vzualvibe } from "@/data/portfolio";
 import { useSite } from "@/lib/store";
 
@@ -38,6 +38,7 @@ function Chrome({ url, dark }: { url: string; dark?: boolean }) {
 export function Sites({ label }: { label: string }) {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const motion = useSite((s) => s.motion);
@@ -53,6 +54,23 @@ export function Sites({ label }: { label: string }) {
         const distance = () => Math.max(0, el.scrollWidth - window.innerWidth);
         let last = -1;
 
+        const scroller = scrollerRef.current!;
+        const cards = gsap.utils.toArray<HTMLElement>(".v-site, .v-site-end", el);
+
+        // 1 · ENTRY: the cards are already sliding in from the right while the section scrolls up
+        //     into view, at the same speed the pinned slide uses, so there is no "snap" at the pin.
+        gsap.fromTo(
+          scroller,
+          { x: () => window.innerHeight },
+          {
+            x: 0,
+            ease: "none",
+            immediateRender: true,
+            scrollTrigger: { trigger: root.current, start: "top bottom", end: "top top", scrub: true, invalidateOnRefresh: true },
+          },
+        );
+
+        // 2 · PINNED: the track crosses the screen, one scrolled pixel = one pixel sideways.
         const slide = gsap.to(el, {
           x: () => -distance(),
           ease: "none",
@@ -61,8 +79,7 @@ export function Sites({ label }: { label: string }) {
             start: "top top",
             end: () => `+=${distance()}`,
             pin: true,
-            scrub: 1,
-            anticipatePin: 1,
+            scrub: true,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const i = Math.min(total, Math.floor(self.progress * total) + 1);
@@ -75,17 +92,66 @@ export function Sites({ label }: { label: string }) {
           },
         });
 
+        // 3 · EXIT: after the pin lets go the cards keep drifting left as the page moves on.
+        gsap.fromTo(
+          scroller,
+          { x: 0 },
+          {
+            x: () => -window.innerHeight * 0.5,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: {
+              // numbers, not "bottom bottom": the pin spacer would make that fire at the pin start
+              start: () => slide.scrollTrigger!.end,
+              end: () => slide.scrollTrigger!.end + window.innerHeight,
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+
+        // cards float at different heights as they cross, like a loose film strip
+        cards.forEach((card, i) => {
+          const lift = i % 2 ? 36 : -28;
+          gsap.fromTo(
+            card,
+            { y: -lift, rotate: i % 2 ? 1.2 : -1.2 },
+            {
+              y: lift,
+              rotate: i % 2 ? -0.8 : 0.8,
+              ease: "none",
+              scrollTrigger: { trigger: card, containerAnimation: slide, start: "left right", end: "right left", scrub: true },
+            },
+          );
+        });
+
         // each screenshot drifts inside its frame, for depth
         gsap.utils.toArray<HTMLElement>("[data-drift]", root.current).forEach((img) => {
           gsap.fromTo(
             img,
-            { xPercent: 4 },
+            { xPercent: 5 },
             {
-              xPercent: -4,
+              xPercent: -5,
               ease: "none",
               scrollTrigger: { trigger: img, containerAnimation: slide, start: "left right", end: "right left", scrub: true },
             },
           );
+        });
+
+        // scroll speed leans the cards a little, and they settle back when you stop
+        const lean = { v: 0 };
+        const setLean = gsap.quickSetter(cards, "skewX", "deg");
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: "top bottom",
+          end: () => slide.scrollTrigger!.end + window.innerHeight,
+          onUpdate: (self) => {
+            const v = gsap.utils.clamp(-5, 5, self.getVelocity() / -400);
+            if (Math.abs(v) > Math.abs(lean.v)) {
+              lean.v = v;
+              gsap.to(lean, { v: 0, duration: 0.8, ease: "power3", overwrite: true, onUpdate: () => setLean(lean.v) });
+            }
+          },
         });
 
         return () => {
@@ -128,7 +194,7 @@ export function Sites({ label }: { label: string }) {
         </div>
       </div>
 
-      <div className="v-sites-scroller">
+      <div ref={scrollerRef} className="v-sites-scroller">
         <div ref={track} className="v-sites-track">
           {sites.map((s, i) =>
             s.live && s.screenshot ? (

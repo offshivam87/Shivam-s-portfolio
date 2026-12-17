@@ -30,7 +30,7 @@ export function EditReel({ label }: { label: string }) {
           <p className="v-eyebrow">{label} The edit reel</p>
           <h2 className="v-h2">
             Selected{" "}
-            <span className="v-pill" style={{ background: "var(--v-violet)", color: "#fff" }}>
+            <span className="v-pill" style={{ background: "var(--v-orange)", color: "#fff" }}>
               edits
             </span>
           </h2>
@@ -143,7 +143,10 @@ export function EditReel({ label }: { label: string }) {
         {craft.stats.map((s) => (
           <div key={s.label} className="v-card v-stat" data-reveal>
             <p>
-              {s.value === null ? s.display : s.value}
+              {/* counts up from 0 when it scrolls into view (see V3Motion) */}
+              <span data-count={s.value} data-decimals={s.decimals}>
+                {s.value.toFixed(s.decimals)}
+              </span>
               {"suffix" in s && s.suffix ? <span style={{ color: "var(--v-violet)" }}>{s.suffix}</span> : null}
             </p>
             <p className="v-eyebrow" style={{ margin: "2px 0 0" }}>

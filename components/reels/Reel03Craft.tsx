@@ -117,16 +117,10 @@ export function Reel03Craft() {
           <div key={s.label} className="bg-black/80 p-6 backdrop-blur sm:p-8">
             <dt className="mono text-ash">{s.label}</dt>
             <dd className="display mt-3 text-6xl text-bone sm:text-7xl">
-              {s.value === null ? (
-                s.display
-              ) : (
-                <>
-                  <span data-count={s.value} data-decimals={s.decimals}>
-                    {s.value.toFixed(s.decimals)}
-                  </span>
-                  {s.suffix}
-                </>
-              )}
+              <span data-count={s.value} data-decimals={s.decimals}>
+                {s.value.toFixed(s.decimals)}
+              </span>
+              {s.suffix}
             </dd>
           </div>
         ))}

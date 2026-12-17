@@ -129,7 +129,7 @@ export function Reel05Code() {
       {/* Practice builds */}
       <div className="mt-16 flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <h3 className="mono text-ash">Playground builds</h3>
-        <p className="text-bone/70">{playground.join(" · ")}</p>
+        <p className="text-bone/70">{playground.map((p) => p.name).join(" · ")}</p>
         <a className="mono u-link text-bone" href="https://github.com/offshivam87" target="_blank" rel="noopener noreferrer">
           All on GitHub ↗
         </a>

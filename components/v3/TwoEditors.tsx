@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { craft, work } from "@/data/portfolio";
 import { shown } from "@/lib/show";
 import { no } from "./sections";
+import { CodeTyper } from "./CodeTyper";
 
 const feature = work.find((w) => w.slug === "educational-purposes") ?? work[0];
 
@@ -22,7 +22,7 @@ export function TwoEditors() {
           <h2 className="v-h2">
             Same brain.
             <br />
-            <span className="v-pill" style={{ background: "var(--v-ink)", color: "#EFEFED" }}>
+            <span className="v-pill" style={{ background: "var(--v-orange)", color: "#fff" }}>
               Two editors.
             </span>
           </h2>
@@ -42,7 +42,18 @@ export function TwoEditors() {
           </div>
           <div style={{ padding: 16, display: "grid", gridTemplateColumns: "1fr 150px", gap: 14 }}>
             <div style={{ position: "relative", aspectRatio: "16 / 10", borderRadius: 12, overflow: "hidden" }}>
-              <Image src={feature.poster} alt={`Frame from the reel ${feature.title}`} fill sizes="(max-width: 820px) 70vw, 30vw" quality={70} style={{ objectFit: "cover" }} />
+              {/* the reel plays muted on a loop, like a preview in the editor's monitor */}
+              <video
+                src={feature.preview}
+                poster={feature.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={`Preview of the reel ${feature.title}, playing without sound`}
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+              />
             </div>
             <div className="v-mono" style={{ fontSize: 11, lineHeight: 2, color: "#8A8D96" }}>
               EFFECTS
@@ -109,29 +120,7 @@ export function TwoEditors() {
             ▸ lib
             <br />▸ public
           </div>
-          <pre className="v-mono" style={{ margin: 0, padding: "14px 18px", fontSize: 12, lineHeight: 1.75, color: "#E6E6E6", whiteSpace: "pre", overflow: "hidden" }}>
-            <span className="v-c">{"// one file feeds the site, SEO and /llms.txt"}</span>
-            {"\n"}
-            <span className="v-k">export const</span>
-            {" person = {\n  name: "}
-            <span className="v-s">&quot;Shivam Mishra&quot;</span>
-            {",\n  roles: ["}
-            <span className="v-s">&quot;Video Editor&quot;</span>, <span className="v-s">&quot;Motion Designer&quot;</span>
-            {",\n          "}
-            <span className="v-s">&quot;Full-Stack Developer&quot;</span>
-            {"],\n  location: "}
-            <span className="v-s">&quot;Gorakhpur, India&quot;</span>
-            {",\n};\n\n"}
-            <span className="v-k">export const</span>
-            {" stack = {\n  frontend: ["}
-            <span className="v-s">&quot;Next.js&quot;</span>, <span className="v-s">&quot;React&quot;</span>, <span className="v-s">&quot;GSAP&quot;</span>
-            {"],\n  backend:  ["}
-            <span className="v-s">&quot;Node.js&quot;</span>, <span className="v-s">&quot;Express&quot;</span>, <span className="v-s">&quot;MongoDB&quot;</span>
-            {"],\n  ai:       ["}
-            <span className="v-s">&quot;Gemini&quot;</span>, <span className="v-s">&quot;LangChain&quot;</span>, <span className="v-s">&quot;RAG&quot;</span>
-            {"],\n};"}
-            <span data-caret style={{ display: "inline-block", width: 7, height: 14, marginLeft: 2, verticalAlign: -2, background: "var(--v-orange)" }} />
-          </pre>
+          <CodeTyper />
           <div className="v-mono" style={{ gridColumn: "1 / -1", display: "flex", justifyContent: "space-between", padding: "8px 16px", background: "var(--v-orange)", color: "var(--v-ink)", fontSize: 11 }}>
             <span>⎇ main · ✓ build passed</span>
             <span>TypeScript · UTF-8</span>

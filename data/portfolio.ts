@@ -106,6 +106,14 @@ export const photos = {
     alt: "Shivam Mishra in profile, looking out over the water",
     position: "45% 30%",
   },
+  /** v3 About / Origin section */
+  about: {
+    src: "/images/about-portrait.jpg",
+    width: 1200,
+    height: 1600,
+    alt: "Shivam Mishra in a white shirt, chin resting on his hand, looking out of a sunlit window",
+    position: "62% 32%",
+  },
   journey: {
     src: "/images/temple.jpg",
     width: 1080,
@@ -123,6 +131,38 @@ export const origin = {
   lines: ["Gorakhpur.", "A timeline.", "Then a code editor."],
   body:
     "I started on the timeline: cutting reels, YouTube videos and ads for creators and agencies across India and abroad. Somewhere along the way I wanted the work to live somewhere better than a feed, so I learned to build the web around it. Now I do both, from Gorakhpur, fully online.",
+  /**
+   * v3 Origin section ("Track record"): achievements, one per block. `image` fills the sticky frame;
+   * `visual` shows an animated card instead: "globe" or "growth".
+   * Every claim here comes from elsewhere in this file; keep them true.
+   */
+  chapters: [
+    {
+      title: "183 → 3,408 followers in a month",
+      // Numbers from two real RB Earthing Instagram screenshots (public/proof/), Dec 2026.
+      body: "When I took over RB Earthing's Instagram, it had 183 followers and 24.4K views a month. Thirty days later: 3,408 followers and 1.1 million views in a month, and still growing. The top video is past 300K views. I built their website too.",
+      tagLabel: "RB Earthing · first month",
+      tags: ["183 → 3,408 followers", "24.4K → 1.1M monthly views", "300K+ views on top video", "Website built"],
+      // a live before/after card instead of a photo (components/v3/GrowthCard.tsx)
+      visual: "growth",
+    },
+    {
+      title: "Now working with a 742K-subscriber channel",
+      // Channel numbers from youtube.com/@Biturbomedia on 17 Dec 2026. TODO: add what you do for them.
+      body: "I'm currently working with Biturbo Media, one of India's biggest automotive YouTube channels: auto history, science, reviews and analysis, watched more than 200 million times.",
+      tagLabel: "Biturbo Media · YouTube",
+      tags: ["742K subscribers", "200M+ channel views", "307 videos", "Ongoing"],
+      image: "/logos/biturbo-media.jpg",
+    },
+    {
+      title: "Clients from Australia to the US",
+      body: "I've worked with clients in Australia, the United States and other countries, all fully remote. And it keeps going: one video often turns into recurring work, month after month.",
+      tagLabel: "Clients in",
+      tags: ["Australia", "United States", "+ more countries", "Recurring work"],
+      // a spinning globe with arcs instead of a photo (components/v3/WorldGlobe.tsx)
+      visual: "globe",
+    },
+  ],
   marquee: [
     { text: "EDITOR", style: "solid" },
     { text: "motion", style: "italic" },
@@ -146,7 +186,7 @@ export const craft = {
   ],
   stats: [
     { value: 2.5, suffix: "+", label: "Years editing", decimals: 1 },
-    { value: null, display: "100s", label: "Videos edited" },
+    { value: 750, suffix: "+", label: "Videos edited", decimals: 0 },
     { value: 5, suffix: "", label: "Live websites", decimals: 0 },
     { value: 21, suffix: "", label: "Public repos", decimals: 0 },
   ],
@@ -441,14 +481,14 @@ export const projects: Project[] = [
       "Admin: product CRUD, order management and status tracking",
     ],
     stack: ["React", "Node.js", "Express", "MongoDB", "Redux Toolkit", "JWT"],
-    // TODO: add live and GitHub links
+    live: "https://dleapkart.onrender.com", // from the resume
   },
   {
     name: "Moody Player",
     description: "Reads your mood through the camera and recommends content with Google Gemini.",
     bullets: ["Gemini API for mood-based recommendations", "ImageKit media upload and delivery", "Framer Motion UI"],
     stack: ["MERN", "Gemini API", "ImageKit", "Framer Motion"],
-    // TODO: https://moody-player-xi.vercel.app showed "This page is unavailable" on 14 Dec 2026. Fix, then add it back as `live`.
+    live: "https://ai-moody-player.vercel.app", // from the resume
     repo: "https://github.com/offshivam87/moodyPlayer",
   },
   {
@@ -469,18 +509,19 @@ export const projects: Project[] = [
   },
 ];
 
-export const playground = [
-  "DSRT-Cafe",
-  "SS-Construction",
-  "Shades Marketing",
-  "Pro-Active",
-  "Pet Basket",
-  "PrimeNest",
-  "City Care",
-  "Manmauji Dosa",
-  "Next.js Form",
-  "Tic-Tac-Toe",
-] as const;
+/** Small client/practice sites. Live links are the GitHub Pages builds (checked 17 Dec 2026). */
+export const playground: { name: string; live?: string; repo: string }[] = [
+  { name: "DSRT-Cafe", live: "https://offshivam87.github.io/DSRT-Cafe/", repo: "https://github.com/offshivam87/DSRT-Cafe" },
+  { name: "SS-Construction", live: "https://offshivam87.github.io/SS-Construction/", repo: "https://github.com/offshivam87/SS-Construction" },
+  { name: "Shades Marketing", live: "https://offshivam87.github.io/shades-marketing/", repo: "https://github.com/offshivam87/shades-marketing" },
+  { name: "Pro-Active", live: "https://offshivam87.github.io/Pro-Active/", repo: "https://github.com/offshivam87/Pro-Active" },
+  { name: "Pet Basket", live: "https://offshivam87.github.io/pet--basket/", repo: "https://github.com/offshivam87/pet--basket" },
+  { name: "PrimeNest", live: "https://offshivam87.github.io/PrimeNest/", repo: "https://github.com/offshivam87/PrimeNest" },
+  { name: "City Care", live: "https://offshivam87.github.io/city-care/", repo: "https://github.com/offshivam87/city-care" },
+  { name: "Manmauji Dosa", live: "https://offshivam87.github.io/manmaujiDosa/", repo: "https://github.com/offshivam87/manmaujiDosa" },
+  { name: "Next.js Form", live: "https://nextjs-form-xi-beryl.vercel.app", repo: "https://github.com/offshivam87/nextjs-form" },
+  { name: "Tic-Tac-Toe", repo: "https://github.com/offshivam87/TIC-TAC-TOE-GAME" },
+];
 
 export const stack = {
   Frontend: ["Next.js", "React", "JavaScript (ES6+)", "Tailwind CSS", "Framer Motion", "GSAP", "Redux Toolkit", "HTML5", "CSS3"],
@@ -520,12 +561,40 @@ export const vzualvibe = {
 
 /* ------------------------------------------------------------------ PROCESS */
 
+/**
+ * v3 Process: the dark pinned accordion rows. Written for both kinds of client: video and websites.
+ * `icon` picks the animated dot icon next to the step (components/v3/DotIcon.tsx).
+ */
 export const workflow = [
-  { step: "Brief", line: "We talk first. I want the goal, the audience and the one thing it has to say." },
-  { step: "Rough cut", line: "A fast first version, so we argue about the story, not the details." },
-  { step: "Polish", line: "Pacing, color, sound, captions and motion: the part that makes it feel finished." },
-  { step: "Deliver", line: "Exported for every platform, or deployed live. On time, with files you own." },
-];
+  {
+    step: "Brief",
+    line: "Reel or website, we talk first: the goal, who it's for, and the one thing it has to say or do.",
+    tagLabel: "What I ask for",
+    tags: ["The goal", "Who it's for", "References you like", "Footage, copy or content"],
+    icon: "brief",
+  },
+  {
+    step: "First draft",
+    line: "A fast first version: a rough cut for video, a layout for the website. We fix the story and structure before the details.",
+    tagLabel: "What you see",
+    tags: ["Rough cut", "Page layout", "Story & structure", "Your feedback"],
+    icon: "draft",
+  },
+  {
+    step: "Polish",
+    line: "The part that makes it feel finished. Video gets pacing, color, sound, captions and motion. Websites get design, animation, speed and every screen size.",
+    tagLabel: "Craft",
+    tags: ["Color & sound", "Captions & motion", "Responsive design", "Speed & SEO"],
+    icon: "polish",
+  },
+  {
+    step: "Deliver",
+    line: "Exported for every platform, or deployed live on your domain. On time, with every file and login handed over to you.",
+    tagLabel: "You get",
+    tags: ["9:16 · 16:9 · 1:1", "Project files", "Live on your domain", "Full handover"],
+    icon: "deliver",
+  },
+] as const;
 
 /* ------------------------------------------------------------------ BTS */
 
@@ -636,18 +705,24 @@ export const credits = {
 /* ------------------------------------------------------------------ CLIENTS (logo strip) */
 
 /**
- * Brands and teams for the moving logo strip under the hero.
- * TODO: drop real logo files in /public/logos/ and set `logo` (e.g. "/logos/rb-earthing.svg").
- * Until then the strip shows a two-letter monogram.
+ * Brands, teams and people for the moving logo strip under the hero. Logos live in /public/logos/.
+ * `show`: "logo+name" (icon logos), "logo" (wordmarks that already spell the name), "avatar+name"
+ * (logo or photo in a circle, then the name), or "name" (no logo yet).
  */
-export const clients: { name: string; work: string; mono: string; tint: string; ink: string; logo?: string }[] = [
-  { name: "RB Earthing", work: "Website · Solar Gyaan series", mono: "RB", tint: "#FFE3D6", ink: "#FF5A1F" },
-  { name: "ThunderNex", work: "Brand website", mono: "TN", tint: "#E3E8FF", ink: "#3B5BDB" },
-  { name: "EndoSpine", work: "Practice website", mono: "ES", tint: "#DFF5EA", ink: "#1F8A5B" },
-  { name: "Endoscopic Spine Workshop", work: "Programme site", mono: "SW", tint: "#E8F1FF", ink: "#1C6DD0" },
-  { name: "Expanse Digital", work: "Video editing · Agency", mono: "ED", tint: "#F1E8FF", ink: "#7B4BD8" },
-  { name: "Expansio Marketing", work: "Video editing · Agency", mono: "EM", tint: "#FFF3D6", ink: "#C98500" },
-  { name: "VzualVibe", work: "My agency", mono: "VV", tint: "#0B0B0C", ink: "#FF5A1F" },
+export const clients: {
+  name: string;
+  work: string;
+  logo?: string;
+  show: "logo+name" | "logo" | "avatar+name" | "name";
+}[] = [
+  { name: "RB Earthing", work: "Instagram · Website · Solar Gyaan series", logo: "/logos/rb-earthing.png", show: "logo+name" },
+  { name: "Biturbo Media", work: "YouTube · 742K subscribers", logo: "/logos/biturbo-media.jpg", show: "avatar+name" },
+  { name: "ThunderNex", work: "Brand website", logo: "/logos/thundernex.png", show: "logo" },
+  { name: "Expanse Digital", work: "Video editing · Agency", logo: "/logos/expanse-digital.png", show: "logo+name" },
+  { name: "Expansio Marketing", work: "Video editing · Agency", logo: "/logos/expansio.png", show: "logo" },
+  { name: "SWRL Glass", work: "TODO: what you did for them", logo: "/logos/SWRL glass.jpg", show: "avatar+name" },
+  { name: "Caleb", work: "TODO: full name and what you did", logo: "/logos/caleb.jpg", show: "avatar+name" },
+  { name: "VzualVibe", work: "My agency", logo: "/logos/vzualvibe.png", show: "logo+name" },
 ];
 
 /* ------------------------------------------------------------------ TESTIMONIALS */
@@ -656,23 +731,58 @@ export const clients: { name: string; work: string; mono: string; tint: string; 
  * Real quotes only. While `quote` is a TODO the card shows a visible placeholder with `ask`
  * (what to put there), so nothing is invented.
  */
-export const testimonials: { quote: string; ask: string; name: string; role: string }[] = [
+export const testimonials: {
+  quote: string;
+  ask: string;
+  name: string;
+  role: string;
+  org: string;
+  location: string;
+  /** where the words come from, e.g. the letter they wrote */
+  source: string;
+  logo: string;
+  /** square/round logos (not a wide wordmark) are drawn bigger so they stay readable */
+  logoSquare?: boolean;
+  /** false = drafted for the person to approve: shown in dev only, never on the live site */
+  approved?: boolean;
+}[] = [
   {
-    quote: "TODO",
-    ask: "Add a line from the letter of recommendation: it praises communication, editing and ideation",
-    name: "Expansio Marketing",
-    role: "Letter of recommendation · Video Editor, Jun 2025 – Jan 2026",
+    // Word for word from the Expansio experience letter (signed by Bharat Jaswani).
+    quote:
+      "He demonstrated strong skills in communication, editing, ideation… and was a valuable asset to the organization. We found him to be hardworking, reliable, and efficient in all assigned tasks.",
+    ask: "",
+    name: "Bharat Jaswani",
+    role: "Founder & CEO",
+    org: "Expansio Marketing",
+    location: "Lucknow",
+    source: "Experience letter · Video Editor, Jun 2025 – Jan 2026",
+    logo: "/logos/expansio.png",
   },
   {
-    quote: "TODO",
-    ask: "Ask for a one-line quote about the website and the Solar Gyaan series",
-    name: "RB Earthing",
-    role: "TODO: name, role",
+    // Approved by Vishnu Mishra, Dec 2026.
+    quote:
+      "Our Solar Gyaan videos and website both come from Shivam. Since he started handling our page, people know RB Earthing and enquiries come in through Instagram and the site.",
+    approved: true,
+    ask: "",
+    name: "Vishnu Mishra",
+    role: "Founder",
+    org: "RB Earthing",
+    location: "Ludhiana",
+    source: "Instagram growth · Website",
+    logo: "/logos/rb-earthing.png",
+    logoSquare: true,
   },
   {
-    quote: "TODO",
-    ask: "Add a quote from the agency team",
-    name: "Expanse Digital",
-    role: "Junior Video Editor, Mar – Oct 2026",
+    // Word for word from the Expanse Digital relieving letter (signed by Dhairya Gala, 30 Oct 2026).
+    quote:
+      "We found your work to be sincere, dedicated, and satisfactory. We appreciate your contributions to our content production team.",
+    ask: "",
+    name: "Dhairya Gala",
+    role: "Founder & CEO",
+    org: "Expanse Digital",
+    location: "Mumbai",
+    source: "Relieving letter · Junior Video Editor, Mar – Oct 2026",
+    logo: "/logos/expanse-digital.png",
+    logoSquare: true,
   },
 ];

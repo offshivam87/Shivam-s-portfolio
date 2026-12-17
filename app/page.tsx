@@ -3,8 +3,11 @@ import { LogoStrip } from "@/components/v3/Strip";
 import { TwoEditors } from "@/components/v3/TwoEditors";
 import { EditReel } from "@/components/v3/EditReel";
 import { Sites } from "@/components/v3/Sites";
-import { Career, Contact, Footer, Nav, Origin, Process, Projects, Stack, Testimonials } from "@/components/v3/Rest";
+import { Career, Contact, Footer, Nav, Projects, Stack, Testimonials } from "@/components/v3/Rest";
+import { Origin, OriginQuote } from "@/components/v3/Origin";
+import { Process } from "@/components/v3/Process";
 import { V3Motion } from "@/components/v3/Motion";
+import { Intro } from "@/components/v3/Intro";
 import { no, showTestimonials } from "@/components/v3/sections";
 import { personJsonLd } from "@/lib/content";
 
@@ -22,6 +25,7 @@ export default function Home() {
       <a href="#what" className="v-btn v-skip">
         Skip to content
       </a>
+      <Intro />
       <Nav />
       <main>
         <Hero />
@@ -31,8 +35,9 @@ export default function Home() {
         <Sites label={no("sites")} />
         <Projects />
         <Stack />
-        <Origin />
-        <Process />
+        <Origin label={no("origin")} />
+        <Process label={no("process")} />
+        <OriginQuote />
         <Career />
         {showTestimonials ? <Testimonials /> : null}
         <Contact />

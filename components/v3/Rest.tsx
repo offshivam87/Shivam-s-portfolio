@@ -4,20 +4,16 @@ import {
   education,
   experience,
   journey,
-  origin,
   person,
-  photos,
   playground,
   projects,
   socials,
   stack,
   testimonials,
-  vzualvibe,
-  workflow,
   bts,
 } from "@/data/portfolio";
 import { isTodo, shown } from "@/lib/show";
-import { ToolCube } from "./ToolCube";
+import { StackDots } from "./StackDots";
 import { no } from "./sections";
 
 /* ------------------------------------------------------------ PROJECTS (terminal + GitHub) */
@@ -49,8 +45,16 @@ export function Projects() {
                 {p.live ? (
                   <>
                     {" "}
-                    <a href={p.live} target="_blank" rel="noopener noreferrer" style={{ color: "var(--v-violet)" }}>
-                      live ↗
+                    <a href={p.live} target="_blank" rel="noopener noreferrer" className="v-live">
+                      ● live ↗
+                    </a>
+                  </>
+                ) : null}
+                {p.repo ? (
+                  <>
+                    {" "}
+                    <a href={p.repo} target="_blank" rel="noopener noreferrer" className="v-code">
+                      code ↗
                     </a>
                   </>
                 ) : null}
@@ -66,7 +70,17 @@ export function Projects() {
           <p style={{ margin: "16px 0 0", color: "#8A8D96" }}>
             ~/offshivam87 <span style={{ color: "var(--v-orange)" }}>$</span> ls ./playground
           </p>
-          <p style={{ margin: 0, color: "#C8C9CE", wordSpacing: "0.6em" }}>{playground.map((p) => p.replace(/ /g, "-")).join(" ")}</p>
+          <p className="v-play">
+            {playground.map((p) => (
+              <a key={p.name} href={p.live ?? p.repo} target="_blank" rel="noopener noreferrer" data-live={Boolean(p.live)}>
+                {p.name.replace(/ /g, "-")}
+                <span aria-hidden> ↗</span>
+              </a>
+            ))}
+          </p>
+          <p style={{ margin: "10px 0 0", fontSize: 11, color: "#6b6e76" }}>
+            <span style={{ color: "var(--v-green)" }}>●</span> click any project to open it live
+          </p>
         </div>
 
         <div data-reveal className="v-card" style={{ borderRadius: 20, padding: "22px 24px" }}>
@@ -99,7 +113,6 @@ export function Stack() {
   const violet = new Set(["AI", "Video & motion"]);
   return (
     <section id="stack" className="v-sec v-dark" style={{ position: "relative", overflow: "hidden" }}>
-      <ToolCube />
       <p className="v-eyebrow" style={{ color: "#8A8D96" }}>
         {no("stack")} The stack
       </p>
@@ -142,112 +155,8 @@ export function Stack() {
               <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7, color: "#C8C9CE" }}>{items.join(" · ")}</p>
             </div>
           ))}
+          <StackDots />
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------ ORIGIN */
-
-export function Origin() {
-  const colors = [undefined, "var(--v-violet)", "var(--v-orange)"];
-  return (
-    <section id="about" style={{ position: "relative", minHeight: "min(900px, 100svh)", background: "#05070B", color: "#EFEFED", overflow: "hidden" }}>
-      <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "62%", opacity: 0.9 }}>
-        <Image src={photos.credits.src} alt={photos.credits.alt} fill sizes="62vw" quality={70} style={{ objectFit: "cover", objectPosition: photos.credits.position }} />
-      </div>
-      <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #05070B 34%, rgba(5,7,11,.4) 62%, rgba(5,7,11,0)), linear-gradient(to top, #05070B, rgba(5,7,11,0) 40%)" }} />
-      <div aria-hidden style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 340, background: "radial-gradient(60% 80% at 60% 100%, rgba(31,123,255,.55), rgba(31,123,255,0))" }} />
-
-      <div className="v-sec" style={{ position: "relative", maxWidth: 660, paddingTop: "clamp(90px, 9vw, 130px)" }}>
-        <p className="v-eyebrow" style={{ color: "#8A8D96" }}>
-          {no("origin")} Origin
-        </p>
-        <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
-          {origin.lines.map((line, i) => (
-            <li key={line} data-reveal style={{ display: "grid", gridTemplateColumns: "84px 1fr", alignItems: "baseline", padding: "6px 0" }}>
-              <span className="v-mono" style={{ fontSize: 12, padding: "6px 10px", borderRadius: 999, background: "rgba(255,255,255,.1)", justifySelf: "start" }}>
-                Step 0{i + 1}
-              </span>
-              <span style={{ fontSize: "clamp(40px, 4.4vw, 64px)", fontWeight: 600, letterSpacing: "-0.05em", lineHeight: 1.05, color: colors[i] }}>{line}</span>
-            </li>
-          ))}
-        </ol>
-        <p data-reveal style={{ margin: "30px 0 0", fontSize: 18, lineHeight: 1.65, color: "#C8C9CE" }}>
-          {origin.body}
-        </p>
-        <p style={{ margin: "26px 0 0", display: "inline-flex", padding: "12px 18px", borderRadius: 16, background: "rgba(255,255,255,.08)", border: "1px solid rgba(255,255,255,.16)", fontSize: 14 }}>
-          {person.status}
-        </p>
-      </div>
-      <div style={{ position: "absolute", right: "var(--v-pad)", bottom: 40, padding: "16px 22px", borderRadius: 22, background: "rgba(255,255,255,.08)", border: "1px solid rgba(255,255,255,.2)", backdropFilter: "blur(10px)" }}>
-        <p style={{ margin: 0, fontSize: 40, fontWeight: 600, letterSpacing: "-0.04em" }}>{vzualvibe.name}</p>
-        <p className="v-mono" style={{ margin: 0, textAlign: "right", fontSize: 11, color: "#C8C9CE" }}>
-          {vzualvibe.mission}
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------ PROCESS */
-
-export function Process() {
-  return (
-    <section className="v-sec v-dots" style={{ textAlign: "center" }}>
-      <p className="v-eyebrow">{no("process")} How a project runs</p>
-      <h2 className="v-h2" data-reveal>
-        From{" "}
-        <span className="v-pill" style={{ background: "var(--v-violet)", color: "#fff" }}>
-          brief
-        </span>{" "}
-        to <span style={{ color: "var(--v-orange)" }}>deploy.</span>
-      </h2>
-      <div style={{ position: "relative", maxWidth: 900, margin: "56px auto 0" }} data-dial>
-        <svg viewBox="0 0 900 300" width="100%" aria-hidden>
-          <path d="M60 290 A 456 456 0 0 1 840 290" fill="none" stroke="#C9C9C6" strokeWidth="1.5" />
-          <path data-dial-arc d="M60 290 A 456 456 0 0 1 840 290" fill="none" stroke="#FF5A1F" strokeWidth="3" />
-          <g stroke="#9C9C99" strokeWidth="1.5">
-            {[
-              [60, 290, 72, 290],
-              [128, 196, 138, 203],
-              [223, 125, 229, 136],
-              [335, 84, 338, 96],
-              [450, 70, 450, 82],
-              [565, 84, 562, 96],
-              [677, 125, 671, 136],
-              [772, 196, 762, 203],
-              [840, 290, 828, 290],
-            ].map(([x1, y1, x2, y2], i) => (
-              <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />
-            ))}
-          </g>
-        </svg>
-        {[
-          ["11%", "52%", -30],
-          ["33%", "14%", -12],
-          ["63%", "14%", 12],
-          ["85%", "52%", 30],
-        ].map(([l, t, r], i) => (
-          <span key={i} className="v-mono" style={{ position: "absolute", left: l, top: t, padding: "6px 10px", borderRadius: 8, background: "var(--v-orange)", color: "var(--v-ink)", fontSize: 12, transform: `rotate(${r}deg)` }}>
-            0{i + 1}
-          </span>
-        ))}
-        <p style={{ position: "absolute", left: 0, right: 0, top: "52%", margin: 0, fontSize: "clamp(56px, 6.7vw, 96px)", fontWeight: 700, letterSpacing: "-0.06em" }}>
-          <span data-dial-num>100</span>%
-        </p>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 40, textAlign: "left" }}>
-        {workflow.map((w, i) => (
-          <div key={w.step} className="v-card" style={{ padding: 22, borderRadius: 20 }} data-reveal>
-            <p className="v-mono" style={{ margin: 0, fontSize: 11, color: "var(--v-orange)" }}>
-              (0{i + 1}/0{workflow.length})
-            </p>
-            <p style={{ margin: "8px 0 6px", fontSize: 24, fontWeight: 600, letterSpacing: "-0.04em" }}>{w.step}</p>
-            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: "var(--v-mute)" }}>{w.line}</p>
-          </div>
-        ))}
       </div>
     </section>
   );
@@ -343,28 +252,35 @@ export function Testimonials() {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24 }}>
         {testimonials
-          .filter((t) => process.env.NODE_ENV !== "production" || !isTodo(t.quote))
+          .filter((t) => process.env.NODE_ENV !== "production" || (!isTodo(t.quote) && t.approved !== false))
           .map((t, i) => {
             const real = !isTodo(t.quote);
-            const role = shown(t.role);
             return (
               <figure key={t.name} className="v-tcard" style={{ ["--tilt" as string]: tilts[i % 3] }} data-reveal>
+                <div className="v-tcard-top">
+                  <span className="v-tcard-logo" data-square={t.logoSquare === true}>
+                    <Image src={t.logo} alt={`${t.org} logo`} fill sizes="140px" style={{ objectFit: "contain", objectPosition: "left center" }} />
+                  </span>
+                  <span className="v-mono v-tcard-loc">
+                    <span aria-hidden>●</span> {t.location}
+                  </span>
+                </div>
                 <span className="v-q" aria-hidden>
                   &ldquo;
                 </span>
-                <blockquote style={{ margin: "18px 0 26px", fontSize: 21, lineHeight: 1.45, fontWeight: 500, letterSpacing: "-0.02em", color: real ? "var(--v-ink)" : "var(--v-soft)" }}>
+                <blockquote className="v-tcard-quote" style={{ color: real ? "var(--v-ink)" : "var(--v-soft)" }}>
                   {real ? t.quote : `[${t.ask}]`}
                 </blockquote>
-                <figcaption style={{ display: "flex", alignItems: "center", gap: 12, paddingTop: 18, borderTop: "1px solid var(--v-line)" }}>
-                  <span style={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: "50%", background: "#F2F2F0", fontWeight: 600 }}>{t.name[0]}</span>
+                <figcaption className="v-tcard-by">
+                  <b>{t.name}</b>
                   <span>
-                    <b style={{ display: "block", fontSize: 16, fontWeight: 600 }}>{t.name}</b>
-                    <span style={{ fontSize: 13, color: "var(--v-mute)" }}>{role ?? "[Name, role]"}</span>
+                    {t.role}, {t.org}
                   </span>
+                  <span className="v-mono v-tcard-src">{t.source}</span>
                 </figcaption>
-                {real ? null : (
-                  <span className="v-ph" style={{ position: "absolute", top: 22, right: 22 }}>
-                    Placeholder
+                {real && t.approved !== false ? null : (
+                  <span className="v-ph" style={{ position: "absolute", bottom: 22, right: 22 }}>
+                    {real ? "Awaiting approval" : "Placeholder"}
                   </span>
                 )}
               </figure>
@@ -409,16 +325,6 @@ export function Contact() {
           </a>
         ))}
       </div>
-      <div className="v-mono" style={{ display: "inline-grid", gridTemplateColumns: "auto auto", gap: "6px 24px", marginTop: 64, fontSize: 12, letterSpacing: ".06em", textAlign: "left" }}>
-        {credits.roll
-          .filter(([k]) => k !== "Motion by")
-          .map(([k, v]) => (
-            <span key={k} style={{ display: "contents" }}>
-              <span style={{ color: "var(--v-mute)", textAlign: "right" }}>{k.toUpperCase()}</span>
-              <span>{v.toUpperCase()}</span>
-            </span>
-          ))}
-      </div>
     </section>
   );
 }
@@ -446,7 +352,9 @@ export function Nav() {
   return (
     <nav className="v-nav" aria-label="Main">
       <a href="#top" className="v-logo">
-        shivam<span style={{ color: "var(--v-orange)" }}>.</span>
+        <span data-logo-text>
+          shivam<span style={{ color: "var(--v-orange)" }}>.</span>
+        </span>
       </a>
       <ul>
         <li>

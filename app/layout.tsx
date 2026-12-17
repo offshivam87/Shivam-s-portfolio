@@ -98,7 +98,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="v-body">
         <noscript>
-          <style>{`.loader{display:none!important}`}</style>
+          <style>{`.loader,.v-intro{display:none!important}`}</style>
         </noscript>
         <Experience>{children}</Experience>
       </body>
