@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/animation/gsap";
-import { person, workflow } from "@/data/portfolio";
+import { workflow } from "@/data/portfolio";
 import { useSite } from "@/lib/store";
 import { DotIcon } from "./DotIcon";
 
@@ -131,7 +131,6 @@ export function Process({ label }: { label: string }) {
       </div>
       <div className="v-acc-foot v-mono">
         <span>Videos and websites · brief → first draft → polish → deliver</span>
-        <span>{person.status}</span>
       </div>
     </section>
   );

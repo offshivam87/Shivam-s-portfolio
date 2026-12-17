@@ -174,7 +174,7 @@ export function Career() {
     { title: `${founder.role} · ${founder.org}`, lines: [`${founder.place} · present — ${founder.body.split(".")[0].toLowerCase()}`] },
     {
       title: "Freelance video editor & web developer",
-      lines: [free.map((f) => f.place).join(" · "), "Instagram, Upwork · 5 live client sites", "incl. Myth Busters / Solar Gyaan series for RB Earthing"],
+      lines: [free.map((f) => f.place).join(" · "), "Instagram, Upwork · 4 live client sites", "incl. Myth Busters / Solar Gyaan series for RB Earthing"],
     },
     ...jobs.map((j) => ({ title: `${j.role} · ${j.org}`, lines: [`${j.place} · ${j.from} – ${j.to}`] })),
     ...education
@@ -306,7 +306,6 @@ export function Contact() {
           {credits.cta[1]}
         </span>
       </h2>
-      <p style={{ margin: "28px auto 0", maxWidth: 520, fontSize: 17, lineHeight: 1.6, color: "var(--v-mute)" }}>{credits.note}</p>
       <a
         href={`mailto:${person.email}`}
         className="v-mono"
@@ -324,6 +323,9 @@ export function Contact() {
             {s.label} ↗
           </a>
         ))}
+        <a href={`mailto:${person.email}`} className="v-card" style={{ textDecoration: "none", fontSize: 14, padding: "11px 16px", borderRadius: 999 }}>
+          Gmail ↗
+        </a>
       </div>
     </section>
   );

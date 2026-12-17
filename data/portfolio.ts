@@ -11,7 +11,7 @@ export const site = {
   title: "Shivam Mishra — Full-Stack Developer, Video Editor & Motion Designer",
   shortTitle: "Shivam Mishra",
   description:
-    "Shivam Mishra is a video editor, motion designer and MERN / Next.js full-stack developer from Gorakhpur, India. 2.5+ years of editing, 5 live client websites, founder of VzualVibe.",
+    "Shivam Mishra is a video editor, motion designer and MERN / Next.js full-stack developer from Gorakhpur, India. 2.5+ years of editing, 4 live client websites, founder of VzualVibe.",
   keywords: [
     "Shivam Mishra",
     "video editor",
@@ -40,7 +40,6 @@ export const person = {
   summary:
     "Video editor and motion designer first, MERN + Next.js developer on top. I edit reels and YouTube videos for creators and brands, and I build the websites they live on.",
   email: "shivam.mishra.dev7@gmail.com",
-  status: "Not job hunting. This site is for meeting good people.",
 };
 
 export const socials = [
@@ -126,6 +125,11 @@ export const photos = {
 /* ------------------------------------------------------------------ ORIGIN */
 
 export const origin = {
+  /** the quote block after the Process section */
+  quote: {
+    heading: "Hi, I'm Shivam.",
+    body: "I'm a video editor from Gorakhpur who also writes code. Most days I'm cutting talking-head reels or building motion graphics. Some days I'm shipping a client's website. I like small teams, quick feedback and work that people actually watch.",
+  },
   eyebrow: "02 / ORIGIN",
   // TODO: rewrite these three lines with your real story, one idea per line.
   lines: ["Gorakhpur.", "A timeline.", "Then a code editor."],
@@ -187,12 +191,12 @@ export const craft = {
   stats: [
     { value: 2.5, suffix: "+", label: "Years editing", decimals: 1 },
     { value: 750, suffix: "+", label: "Videos edited", decimals: 0 },
-    { value: 5, suffix: "", label: "Live websites", decimals: 0 },
+    { value: 4, suffix: "", label: "Live websites", decimals: 0 },
     { value: 21, suffix: "", label: "Public repos", decimals: 0 },
   ],
   tools: {
     // TODO: confirm your editing tools.
-    edit: ["Premiere Pro", "After Effects", "DaVinci Resolve", "CapCut", "Photoshop"],
+    edit: ["Premiere Pro", "After Effects", "DaVinci Resolve", "CapCut",],
   },
   skills: [
     "Short-form (Reels / Shorts)",
@@ -229,175 +233,69 @@ export type WorkItem = {
   brief: string;
   did: string;
   result: string;
+  /** a small square frame from the video for the playlist */
+  thumb?: string;
 };
 
-const w = (slug: string) => ({
-  poster: `/work/${slug}.jpg`,
-  preview: `/work/${slug}-preview.mp4`,
-  video: `/work/${slug}.mp4`,
+/** A video hosted on Cloudinary: the original file plays; posters are frames Cloudinary cuts from it. */
+const CLD = "https://res.cloudinary.com/e6z7hcao/video/upload";
+const cld = (id: string, aspect: Aspect) => {
+  // a smaller, web-sized copy: the originals are up to ~26 MB, this is ~5x lighter
+  const size = aspect === "16/9" ? "q_auto,w_1280" : "q_auto,w_720";
+  return {
+    // f_jpg is needed: without it this account answers .jpg URLs with the video itself
+    poster: `${CLD}/so_1,w_720,f_jpg/${id}.jpg`,
+    thumb: `${CLD}/so_1,w_160,h_160,c_fill,f_jpg/${id}.jpg`,
+    preview: `${CLD}/${size}/${id}.mp4`,
+    video: `${CLD}/${size}/${id}.mp4`,
+  };
+};
+/**
+ * One Cloudinary reel. `title` says what the video is about; `role` (the small line under it) says
+ * the format. Client, year, brief and result are still to fill in.
+ */
+const reel = (
+  slug: string,
+  id: string,
+  title: string,
+  role: string,
+  category: WorkCategory,
+  aspect: Aspect,
+  client = "TODO: client",
+): WorkItem => ({
+  slug,
+  title,
+  category,
+  aspect,
+  role,
+  client,
+  platform: aspect === "16/9" ? "YouTube" : "Instagram", // TODO: confirm
+  year: "TODO",
+  ...cld(id, aspect),
+  brief: "TODO: one line on what the video had to do.",
+  did: `${role}.`,
+  result: "TODO: add views or outcome.",
 });
 
 /**
- * Video work. Clips are compressed copies of the reels in E:\references.
- * TODO for every item: client name (or "Personal"), year, the exact role, and the Instagram/YouTube link.
- * When you have public links you can swap `video` for an embed URL.
+ * Video work: the reels on Cloudinary. Titles come from the file names until the real ones are in.
+ * TODO for every item: client name (or "Personal"), year, and the views or outcome.
  */
 export const work: WorkItem[] = [
-  {
-    slug: "educational-purposes",
-    title: "Educational Purposes Only",
-    category: "edits",
-    aspect: "1/1",
-    role: "Edit · Captions",
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    metric: "1.7M views", // TODO: confirm (taken from your file name)
-    ...w("educational-purposes"),
-    brief: "A talking-head reel that had to hook in the first second.",
-    did: "Cut for pace, punch-in zooms and bold caption styling.",
-    result: "1.7M views.", // TODO: confirm
-  },
-  {
-    slug: "ai-copycats",
-    title: "Set a Trap for AI Copycats",
-    category: "motion",
-    aspect: "9/16",
-    role: "Edit · Motion graphics",
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    ...w("ai-copycats"),
-    brief: "Explain a technical idea to a non-technical feed.",
-    did: "Screen-recording breakdowns with framed UI callouts and kinetic captions.",
-    result: "TODO: add views or outcome.",
-  },
-  {
-    slug: "iphone-18-pro",
-    title: "iPhone 18 Pro",
-    category: "motion",
-    aspect: "16/9",
-    role: "Motion design",
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    ...w("iphone-18-pro"),
-    brief: "A product moment built from type and motion.",
-    did: "Kinetic typography and product motion.",
-    result: "TODO: add views or outcome.",
-  },
-  {
-    slug: "claude-code-repos",
-    title: "5 Claude Code Repos",
-    category: "edits",
-    aspect: "9/16",
-    role: "Edit · Graphics",
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    ...w("claude-code-repos"),
-    brief: "A countdown list reel for a tech creator.",
-    did: "Ranked list graphics, split-screen talking head and captions.",
-    result: "TODO: add views or outcome.",
-  },
-  {
-    slug: "treasure-chest",
-    title: "Treasure in the Clouds",
-    category: "motion",
-    aspect: "16/9",
-    role: "Motion design",
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    ...w("treasure-chest"),
-    brief: "A playful opener with a 3D prop.",
-    did: "Composited 3D chest, sky and animated type.",
-    result: "TODO: add views or outcome.",
-  },
-  {
-    slug: "claude-skills",
-    title: "7 Fastest-Growing Claude Skills",
-    category: "edits",
-    aspect: "9/16",
-    role: "Edit · Graphics",
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    ...w("claude-skills"),
-    brief: "Turn a GitHub trending list into a watchable reel.",
-    did: "Data-style list graphics, picture-in-picture and captions.",
-    result: "TODO: add views or outcome.",
-  },
-  {
-    slug: "six-lakh",
-    title: "100 Days, 100 Freelancing Tips",
-    category: "edits",
-    aspect: "9/16",
-    role: "Edit · Motion",
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    ...w("six-lakh"),
-    brief: "A series opener that needed stakes.",
-    did: "Silhouette composite, money graphics and a dashboard reveal.",
-    result: "TODO: add views or outcome.",
-  },
-  {
-    slug: "steal-like-an-artist",
-    title: "Steal Like an Artist",
-    category: "edits",
-    aspect: "1/1",
-    role: "Edit · Captions",
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    ...w("steal-like-an-artist"),
-    brief: "A desk-setup story with a strong hook.",
-    did: "Cut, captions and sound design.",
-    result: "TODO: add views or outcome.",
-  },
-  {
-    slug: "and-cursor",
-    title: "Completely Free",
-    category: "edits",
-    aspect: "9/16",
-    role: "Edit · Captions",
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    ...w("and-cursor"),
-    brief: "A clean tech talking-head for a creator.",
-    did: "Pacing, gradient backdrops and word-by-word captions.",
-    result: "TODO: add views or outcome.",
-  },
-  {
-    slug: "outdoor-story",
-    title: "Rooftop Story",
-    category: "edits",
-    aspect: "16/9",
-    role: "Edit · Captions",
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    ...w("outdoor-story"),
-    brief: "An outdoor piece to camera.",
-    did: "Cut, animated captions and type accents.",
-    result: "TODO: add views or outcome.",
-  },
-  {
-    slug: "neon-room",
-    title: "In Your Feed",
-    category: "edits",
-    aspect: "9/16",
-    role: "Edit", // TODO: is this you on camera? If so, say "On camera + edit".
-    client: "TODO: client",
-    platform: "Instagram",
-    year: "TODO",
-    ...w("neon-room"),
-    brief: "A moody talking-head reel lit by neon.",
-    did: "Cut, color and captions.",
-    result: "TODO: add views or outcome.",
-  },
+  // file name in the comment, so each one can be found on Cloudinary
+  reel("12m-in-sales", "v1797509876/Website_roundup", "$12M in Sales", "Motion graphics · Agency promo", "motion", "16/9"), // Website_roundup
+  reel("no-more-mediocre-marketing", "v1797509848/Expanse_draft_1", "No More Mediocre Marketing", "Motion graphics · Services explainer", "motion", "16/9", "Expanse Digital"), // Expanse_draft_1
+  reel("the-14m-reel", "v1797510629/expanse_final", "The $14.1M Reel", "Motion graphics · Results reel", "motion", "9/16", "Expanse Digital"), // expanse_final
+  // made as concepts, not for these brands: keep them "Concept", never list the brand as the client
+  reel("find-my-reimagined", "v1797509882/apple_style_final", "Find My, Reimagined", "UI motion · Concept", "motion", "9/16", "Personal"), // apple_style_final
+  reel("where-to-next", "v1797509887/airbnb_with_sfx", "Where To Next?", "UI motion · Concept, with SFX", "motion", "9/16", "Personal"), // airbnb_with_sfx
+  reel("every-opportunity", "v1797509829/BECREATIVE_SAMPLE", "Every Opportunity", "Talking head · Creator advice", "edits", "9/16"), // BECREATIVE_SAMPLE
+  reel("your-circadian-rhythm", "v1797510491/Ramfitness", "Your Circadian Rhythm", "Talking head · Kinetic typography", "edits", "9/16", "Ram Fitness"), // Ramfitness
+  reel("polaroid-vs-ai", "v1797510488/Polaroid", "Polaroid vs AI", "Talking head · Brand story", "edits", "9/16"), // Polaroid
+  reel("building-boss-glasses", "v1797511196/Dhairya_gala", "Building Boss Glasses", "Talking head · Founder story", "edits", "9/16", "Expanse Digital"), // Dhairya_gala
+  reel("what-his-mom-would-say", "v1797511676/Adobe_Express_-_Karman_video", "What His Mom Would Say", "Talking head · Typography edit", "edits", "9/16"), // Adobe_Express_-_Karman_video
+  reel("phase-1-the-beginning", "v1797511784/editise", "Phase 1: The Beginning", "Talking head · Founder journey", "edits", "9/16"), // editise
+  reel("saree-transitions", "v1797510621/paranoid_video", "Saree Transitions", "Fashion · Transition edit", "edits", "9/16"), // paranoid_video
 ];
 
 /* ------------------------------------------------------------------ CODE */
@@ -412,49 +310,40 @@ export type Site = {
   stack: string[];
 };
 
-/** The 5 live client websites. Screenshots were taken from the live URLs on 14 Dec 2026. */
+/** The 4 live client websites. Screenshots were taken on 14 Dec 2026; live links are the custom domains. */
 export const sites: Site[] = [
   {
-    name: "RB Earthing",
-    kind: "Business website",
-    description: "Site for an earthing and solar-accessories company: products, enquiries and a quote flow.",
-    live: "https://rb-earthing-website.vercel.app",
-    repo: "https://github.com/offshivam87/RbEarthingWebsite",
-    screenshot: "/sites/rb-earthing.jpg",
-    stack: ["Next.js", "React", "Tailwind"], // TODO: confirm stack
-  },
-  {
     name: "ThunderNex",
+    live: "https://www.thundernex.com", // custom domain, Dec 2026
     kind: "Brand website",
     description: "Brand site for a lightning-protection product line.",
-    live: "https://thundernex.vercel.app",
     repo: "https://github.com/offshivam87/Thundernex",
     screenshot: "/sites/thundernex.jpg",
     stack: ["Next.js", "React", "Tailwind"], // TODO: confirm stack
   },
   {
+    name: "RB Earthing",
+    live: "https://www.rbearthing.com", // custom domain, Dec 2026
+    kind: "Business website",
+    description: "Site for an earthing and solar-accessories company: products, enquiries and a quote flow.",
+    repo: "https://github.com/offshivam87/RbEarthingWebsite",
+    screenshot: "/sites/rb-earthing.jpg",
+    stack: ["Next.js", "React", "Tailwind"], // TODO: confirm stack
+  },
+  {
     name: "EndoSpine",
+    live: "https://www.endospineindia.in", // custom domain, Dec 2026
     kind: "Healthcare website",
     description: "Website for a spine surgeon's practice and workshops.",
-    live: "https://workshop-site-liard.vercel.app", // TODO: confirm this is the EndoSpine site
     repo: "https://github.com/offshivam87/workshop-site",
     screenshot: "/sites/endospine.jpg",
     stack: ["React", "JavaScript"], // TODO: confirm stack
   },
   {
-    name: "Endoscopic Spine Workshop",
-    kind: "Event website",
-    description: "Programme site for a hands-on endoscopic spine workshop.",
-    live: "https://new-site-teal-pi.vercel.app", // TODO: confirm this is your 5th live site
-    repo: "https://github.com/offshivam87/new-site",
-    screenshot: "/sites/spine-workshop.jpg",
-    stack: ["React", "JavaScript"], // TODO: confirm stack
-  },
-  {
     name: "VzualVibe",
+    live: "https://www.vzualvibe.in", // custom domain, Dec 2026 (no screenshot yet)
     kind: "Agency website",
     description: "The portfolio site for my agency.",
-    // TODO: https://vzualvibesite.vercel.app returned "This page doesn't exist" on 14 Dec 2026. Re-deploy, then add it back as `live`.
     repo: "https://github.com/offshivam87/vzualvibesite",
     stack: ["React", "JavaScript"], // TODO: confirm stack
   },
@@ -644,7 +533,7 @@ export const experience = [
     place: "Remote",
     from: "TODO",
     to: "Present",
-    body: "Five live client websites, from requirements to UI to deployment.",
+    body: "Four live client websites, from requirements to UI to deployment.",
   },
   {
     role: "Founder",
@@ -697,7 +586,7 @@ export const credits = {
     ["Filmed on location in", "Gorakhpur"],
   ],
   cta: ["Let's make", "the next one."],
-  note: "Not hiring, not job hunting. Just here to meet people who care about craft. Say hi.",
+  note: "Got a video or a website in mind? Say hi.",
   footer: "Made in Gorakhpur with code & cuts",
   year: 2026,
 };
@@ -715,15 +604,15 @@ export const clients: {
   logo?: string;
   show: "logo+name" | "logo" | "avatar+name" | "name";
 }[] = [
-  { name: "RB Earthing", work: "Instagram · Website · Solar Gyaan series", logo: "/logos/rb-earthing.png", show: "logo+name" },
-  { name: "Biturbo Media", work: "YouTube · 742K subscribers", logo: "/logos/biturbo-media.jpg", show: "avatar+name" },
-  { name: "ThunderNex", work: "Brand website", logo: "/logos/thundernex.png", show: "logo" },
-  { name: "Expanse Digital", work: "Video editing · Agency", logo: "/logos/expanse-digital.png", show: "logo+name" },
-  { name: "Expansio Marketing", work: "Video editing · Agency", logo: "/logos/expansio.png", show: "logo" },
-  { name: "SWRL Glass", work: "TODO: what you did for them", logo: "/logos/SWRL glass.jpg", show: "avatar+name" },
-  { name: "Caleb", work: "TODO: full name and what you did", logo: "/logos/caleb.jpg", show: "avatar+name" },
-  { name: "VzualVibe", work: "My agency", logo: "/logos/vzualvibe.png", show: "logo+name" },
-];
+    { name: "RB Earthing", work: "Instagram · Website · Solar Gyaan series", logo: "/logos/rb-earthing.png", show: "logo+name" },
+    { name: "Biturbo Media", work: "YouTube · 742K subscribers", logo: "/logos/biturbo-media.jpg", show: "avatar+name" },
+    { name: "ThunderNex", work: "Brand website", logo: "/logos/thundernex.png", show: "logo" },
+    { name: "Expanse Digital", work: "Video editing · Agency", logo: "/logos/expanse-digital.png", show: "logo+name" },
+    { name: "Expansio Marketing", work: "Video editing · Agency", logo: "/logos/expansio.png", show: "logo" },
+    { name: "SWRL Glass", work: "TODO: what you did for them", logo: "/logos/SWRL glass.jpg", show: "avatar+name" },
+    { name: "Caleb", work: "TODO: full name and what you did", logo: "/logos/caleb.jpg", show: "avatar+name" },
+    { name: "VzualVibe", work: "My agency", logo: "/logos/vzualvibe.png", show: "logo+name" },
+  ];
 
 /* ------------------------------------------------------------------ TESTIMONIALS */
 
@@ -746,43 +635,43 @@ export const testimonials: {
   /** false = drafted for the person to approve: shown in dev only, never on the live site */
   approved?: boolean;
 }[] = [
-  {
-    // Word for word from the Expansio experience letter (signed by Bharat Jaswani).
-    quote:
-      "He demonstrated strong skills in communication, editing, ideation… and was a valuable asset to the organization. We found him to be hardworking, reliable, and efficient in all assigned tasks.",
-    ask: "",
-    name: "Bharat Jaswani",
-    role: "Founder & CEO",
-    org: "Expansio Marketing",
-    location: "Lucknow",
-    source: "Experience letter · Video Editor, Jun 2025 – Jan 2026",
-    logo: "/logos/expansio.png",
-  },
-  {
-    // Approved by Vishnu Mishra, Dec 2026.
-    quote:
-      "Our Solar Gyaan videos and website both come from Shivam. Since he started handling our page, people know RB Earthing and enquiries come in through Instagram and the site.",
-    approved: true,
-    ask: "",
-    name: "Vishnu Mishra",
-    role: "Founder",
-    org: "RB Earthing",
-    location: "Ludhiana",
-    source: "Instagram growth · Website",
-    logo: "/logos/rb-earthing.png",
-    logoSquare: true,
-  },
-  {
-    // Word for word from the Expanse Digital relieving letter (signed by Dhairya Gala, 30 Oct 2026).
-    quote:
-      "We found your work to be sincere, dedicated, and satisfactory. We appreciate your contributions to our content production team.",
-    ask: "",
-    name: "Dhairya Gala",
-    role: "Founder & CEO",
-    org: "Expanse Digital",
-    location: "Mumbai",
-    source: "Relieving letter · Junior Video Editor, Mar – Oct 2026",
-    logo: "/logos/expanse-digital.png",
-    logoSquare: true,
-  },
-];
+    {
+      // Word for word from the Expansio experience letter (signed by Bharat Jaswani).
+      quote:
+        "He demonstrated strong skills in communication, editing, ideation… and was a valuable asset to the organization. We found him to be hardworking, reliable, and efficient in all assigned tasks.",
+      ask: "",
+      name: "Bharat Jaswani",
+      role: "Founder & CEO",
+      org: "Expansio Marketing",
+      location: "Lucknow",
+      source: "Experience letter · Video Editor, Jun 2025 – Jan 2026",
+      logo: "/logos/expansio.png",
+    },
+    {
+      // Approved by Vishnu Mishra, Dec 2026.
+      quote:
+        "Our Solar Gyaan videos and website both come from Shivam. Since he started handling our page, people know RB Earthing and enquiries come in through Instagram and the site.",
+      approved: true,
+      ask: "",
+      name: "Vishnu Mishra",
+      role: "Founder",
+      org: "RB Earthing",
+      location: "Ludhiana",
+      source: "Instagram growth · Website",
+      logo: "/logos/rb-earthing.png",
+      logoSquare: true,
+    },
+    {
+      // Word for word from the Expanse Digital relieving letter (signed by Dhairya Gala, 30 Oct 2026).
+      quote:
+        "We found your work to be sincere, dedicated, and satisfactory. We appreciate your contributions to our content production team.",
+      ask: "",
+      name: "Dhairya Gala",
+      role: "Founder & CEO",
+      org: "Expanse Digital",
+      location: "Mumbai",
+      source: "Relieving letter · Junior Video Editor, Mar – Oct 2026",
+      logo: "/logos/expanse-digital.png",
+      logoSquare: true,
+    },
+  ];

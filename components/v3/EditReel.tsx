@@ -6,11 +6,35 @@ import { shown } from "@/lib/show";
 
 const ratio = { "9/16": "9:16", "1/1": "1:1", "16/9": "16:9" } as const;
 
+/** An image that shows a shimmer until it has loaded (and stays a soft block if it fails). */
+function Frame({ src, className }: { src: string; className?: string }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <span className={`v-shimmer ${className ?? ""}`} data-loaded={loaded}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- small Cloudinary frames */}
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        ref={(el) => {
+          if (el?.complete && el.naturalWidth > 0 && !loaded) setLoaded(true);
+        }}
+        onLoad={() => setLoaded(true)}
+      />
+    </span>
+  );
+}
+
 /** (02) THE EDIT REEL. A player plus a playlist; tabs filter edits and motion. */
 export function EditReel({ label }: { label: string }) {
   const [filter, setFilter] = useState<"all" | WorkCategory>("all");
-  const [slug, setSlug] = useState(work.find((w) => w.slug === "treasure-chest")?.slug ?? work[0].slug);
+  const [slug, setSlug] = useState(work[0].slug);
   const [playing, setPlaying] = useState(false);
+  // loading = play was pressed but no frame is moving yet (or it stalled mid-way)
+  const [loading, setLoading] = useState(false);
+  // started = the first frame of this video has actually played
+  const [started, setStarted] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
 
   const items = useMemo(() => (filter === "all" ? work : work.filter((w) => w.category === filter)), [filter]);
@@ -21,6 +45,8 @@ export function EditReel({ label }: { label: string }) {
     if (next === slug) return void video.current?.play();
     setSlug(next);
     setPlaying(true);
+    setLoading(true);
+    setStarted(false);
   };
 
   return (
@@ -39,8 +65,8 @@ export function EditReel({ label }: { label: string }) {
           {(
             [
               ["all", `All · ${work.length}`],
-              ["edits", `Edits · ${count("edits")}`],
-              ["motion", `Motion · ${count("motion")}`],
+              ["edits", `Talking head · ${count("edits")}`],
+              ["motion", `Motion graphics · ${count("motion")}`],
             ] as const
           ).map(([id, text]) => (
             <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
@@ -52,24 +78,45 @@ export function EditReel({ label }: { label: string }) {
 
       <div className="v-two" style={{ gridTemplateColumns: "1.6fr 1fr" }} data-reveal>
         <div className="v-player">
+          {/* poster, with a shimmer until it arrives; it stays under the loader while the video buffers */}
+          {!playing || !started ? <Frame key={`p-${current.slug}`} src={current.poster} className="v-player-poster" /> : null}
           <video
             key={current.slug}
             ref={video}
             src={current.video}
-            poster={current.poster}
-            controls={playing}
+            controls={playing && started}
             playsInline
             preload="none"
             autoPlay={playing}
+            style={{ opacity: playing && started ? 1 : 0 }}
             onPlay={() => setPlaying(true)}
-            onEnded={() => setPlaying(false)}
+            onWaiting={() => setLoading(true)}
+            onTimeUpdate={(e) => {
+              if (e.currentTarget.currentTime > 0.05) {
+                if (loading) setLoading(false);
+                if (!started) setStarted(true);
+              }
+            }}
+            onError={() => setLoading(false)}
+            onEnded={() => {
+              setPlaying(false);
+              setStarted(false);
+            }}
             aria-label={`${current.title}, ${current.role}`}
           />
+          {playing && loading ? (
+            <div className="v-player-loading" role="status">
+              <span className="v-spinner" aria-hidden />
+              <span className="v-mono">Loading video…</span>
+              <span className="v-player-bar" aria-hidden />
+            </div>
+          ) : null}
           {!playing && (
             <button
               type="button"
               onClick={() => {
                 setPlaying(true);
+                setLoading(true);
                 void video.current?.play();
               }}
               style={{
@@ -113,8 +160,7 @@ export function EditReel({ label }: { label: string }) {
               return (
                 <li key={w.slug}>
                   <button type="button" aria-current={w.slug === slug} onClick={() => pick(w.slug)}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- 64px thumbs, already small JPGs */}
-                    <img src={w.poster} alt="" loading="lazy" decoding="async" />
+                    <Frame src={w.thumb ?? w.poster} className="v-thumb" />
                     <span>
                       <b style={{ fontWeight: 600, fontSize: 15 }}>{w.title}</b>
                       <br />

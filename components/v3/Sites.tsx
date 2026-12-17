@@ -240,7 +240,7 @@ export function Sites({ label }: { label: string }) {
               </article>
             ) : (
               <article key={s.name} className="v-site" style={{ background: "var(--v-ink)", color: "#FAFAF8" }}>
-                <Chrome url={s.repo ? `${s.repo.split("/").pop()}.vercel.app` : s.name} dark />
+                <Chrome url={s.live ? host(s.live) : s.repo ? `${s.repo.split("/").pop()}.vercel.app` : s.name} dark />
                 <div
                   className="v-site-shot"
                   style={{ display: "grid", placeItems: "center", background: "radial-gradient(60% 70% at 50% 40%, rgba(255,90,31,.25), rgba(11,11,12,0))" }}
@@ -248,7 +248,7 @@ export function Sites({ label }: { label: string }) {
                   <div style={{ textAlign: "center" }}>
                     <p style={{ margin: 0, fontSize: "clamp(48px, 6.4vw, 92px)", fontWeight: 700, letterSpacing: "-0.06em" }}>{s.name}</p>
                     <p className="v-mono" style={{ margin: "6px 0 0", fontSize: 12, letterSpacing: ".16em", color: "var(--v-orange)" }}>
-                      ● RE-DEPLOYING · {vzualvibe.mission.toUpperCase()}
+                      {s.live ? "●" : "● RE-DEPLOYING ·"} {vzualvibe.mission.toUpperCase()}
                     </p>
                   </div>
                 </div>
@@ -271,10 +271,14 @@ export function Sites({ label }: { label: string }) {
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 12 }}>
                     <span className="v-mono" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11 }}>
-                      <span className="v-dot" style={{ width: 8, height: 8, background: "#FEBC2E" }} />
-                      BUILDING
+                      <span className="v-dot" style={{ width: 8, height: 8, background: s.live ? "var(--v-green)" : "#FEBC2E" }} />
+                      {s.live ? "LIVE" : "BUILDING"}
                     </span>
-                    {s.repo ? (
+                    {s.live ? (
+                      <a className="v-btn" href={s.live} target="_blank" rel="noopener noreferrer" style={{ background: "#FAFAF8", color: "#0B0B0C" }}>
+                        Visit live ↗
+                      </a>
+                    ) : s.repo ? (
                       <a className="v-btn" href={s.repo} target="_blank" rel="noopener noreferrer" style={{ background: "#FAFAF8", color: "#0B0B0C" }}>
                         Code ↗
                       </a>

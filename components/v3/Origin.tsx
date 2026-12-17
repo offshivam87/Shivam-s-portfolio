@@ -140,10 +140,10 @@ export function OriginQuote() {
           &ldquo;
         </span>
         <p data-reveal className="v-oquote-big">
-          {person.summary}
+          {origin.quote.heading}
         </p>
         <p data-reveal className="v-oquote-small">
-          {origin.body}
+          {origin.quote.body}
         </p>
         <div className="v-oquote-by">
           <p style={{ margin: 0, fontSize: 17, fontWeight: 600 }}>{person.name}</p>

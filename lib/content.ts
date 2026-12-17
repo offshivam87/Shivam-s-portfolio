@@ -87,7 +87,7 @@ export function personJsonLd() {
 export function llmsTxt() {
   return `# ${person.name}
 
-> ${person.name} is a ${person.roles.join(", ").toLowerCase()} from ${person.location}. ${person.summary} About 2.5 years of video editing (agency roles and freelance), hundreds of videos edited, five live client websites, and founder of ${vzualvibe.name}, an online video and web agency. ${person.status}
+> ${person.name} is a ${person.roles.join(", ").toLowerCase()} from ${person.location}. ${person.summary} About 2.5 years of video editing (agency roles and freelance), hundreds of videos edited, four live client websites, and founder of ${vzualvibe.name}, an online video and web agency.
 
 ## Sections
 
@@ -114,7 +114,7 @@ export function fullMarkdown() {
   L.push(`- Location: ${person.location}`);
   L.push(`- Email: ${person.email}`);
   socials.forEach((s) => L.push(`- ${s.label}: ${s.href}`));
-  L.push(`- Status: ${person.status}`, "");
+  L.push(`- Status:`, "");
 
   L.push("## About", "", origin.body, "");
 

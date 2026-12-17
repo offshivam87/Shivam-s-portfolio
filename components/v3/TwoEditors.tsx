@@ -3,7 +3,7 @@ import { shown } from "@/lib/show";
 import { no } from "./sections";
 import { CodeTyper } from "./CodeTyper";
 
-const feature = work.find((w) => w.slug === "educational-purposes") ?? work[0];
+const feature = work.find((w) => w.slug === "12m-in-sales") ?? work[0];
 
 const tracks = [
   { id: "V2", clips: [["Captions", 2], ["Motion graphics", 3], ["", 2]], bg: "#3C2E5C", ink: "#D9C7FB" },
