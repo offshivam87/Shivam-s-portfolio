@@ -362,11 +362,12 @@ export const sites: Site[] = [
   },
   {
     name: "VzualVibe",
-    live: "https://vzualvibe.com", // custom domain, Dec 2026 (no screenshot yet)
+    live: "https://vzualvibe.com",
     kind: "Agency website",
-    description: "The portfolio site for my agency.",
+    description: "Website for my agency in Gorakhpur: reels, long-form edits and client websites, built to bring in enquiries.",
     repo: "https://github.com/offshivam87/vzualvibesite",
-    stack: ["React", "JavaScript"], // TODO: confirm stack
+    screenshot: "/sites/vzualvibe.jpg",
+    stack: ["Next.js", "React", "GSAP", "Tailwind"],
   },
 ];
 
