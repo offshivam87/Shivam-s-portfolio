@@ -7,18 +7,24 @@
 
 export const site = {
   // The live address. Every share preview, canonical link and sitemap entry is built from it.
-  // When the custom domain is ready, change it here (or set NEXT_PUBLIC_SITE_URL on Vercel).
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shivam-s-portfolio-smoky.vercel.app",
+  // NEXT_PUBLIC_SITE_URL on Vercel overrides this; leave it unset or set it to the same address.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shivam.vzualvibe.com",
   // ~60 characters: what Google shows as the blue link
   title: "Shivam Mishra | Video Editor & Website Developer in Gorakhpur",
   shortTitle: "Shivam Mishra",
   // ~155 characters: the grey text under the link, and the WhatsApp/LinkedIn preview text
   description:
-    "Video editor and website developer in Gorakhpur, UP. Reels, YouTube edits, motion graphics and fast websites for brands in India and abroad. Founder of VzualVibe.",
+    "Shivam Mishra, video editor & website developer in Gorakhpur, UP: reels, YouTube edits, motion graphics and fast websites for brands. Founder of VzualVibe.",
   keywords: [
     "video editor in Gorakhpur",
+    "best video editor in Gorakhpur",
     "video editing Gorakhpur",
+    "freelance video editor Gorakhpur",
     "website developer in Gorakhpur",
+    "freelance web developer Gorakhpur",
+    "website banane wala Gorakhpur",
+    "reel editing Gorakhpur",
+    "motion graphics Gorakhpur",
     "website design Gorakhpur",
     "web development company Gorakhpur",
     "reels editor Gorakhpur",
@@ -31,7 +37,15 @@ export const site = {
   ],
   locale: "en_IN",
   /** for local search: where the work is based */
-  geo: { region: "IN-UP", city: "Gorakhpur", lat: 26.7606, lng: 83.3732 },
+  geo: { region: "IN-UP", city: "Gorakhpur", lat: 26.7865, lng: 83.351 },
+  /** the studio address, the same one VzualVibe lists */
+  address: {
+    streetAddress: "Vikas Nagar Colony, Bargadwa",
+    addressLocality: "Gorakhpur",
+    addressRegion: "Uttar Pradesh",
+    postalCode: "273007",
+    addressCountry: "IN",
+  },
 };
 
 export const person = {
@@ -348,7 +362,7 @@ export const sites: Site[] = [
   },
   {
     name: "VzualVibe",
-    live: "https://www.vzualvibe.in", // custom domain, Dec 2026 (no screenshot yet)
+    live: "https://vzualvibe.com", // custom domain, Dec 2026 (no screenshot yet)
     kind: "Agency website",
     description: "The portfolio site for my agency.",
     repo: "https://github.com/offshivam87/vzualvibesite",
@@ -452,7 +466,10 @@ export const vzualvibe = {
       body: "Content that keeps a local business visible online, week after week.",
     },
   ],
-  // TODO: add the VzualVibe start date, Instagram and site URL.
+  url: "https://vzualvibe.com",
+  founded: "2024",
+  phone: "+91-9935646806",
+  instagram: "https://www.instagram.com/vzualvibe/",
 };
 
 /* ------------------------------------------------------------------ PROCESS */

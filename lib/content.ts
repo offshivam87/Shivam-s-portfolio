@@ -41,7 +41,7 @@ export function personJsonLd() {
       sameAs: socials.map((s) => s.href),
       knowsAbout: Array.from(new Set(knowsAbout)),
       homeLocation: { "@type": "Place", name: person.location },
-      address: { "@type": "PostalAddress", addressLocality: site.geo.city, addressRegion: "Uttar Pradesh", addressCountry: "IN" },
+      address: { "@type": "PostalAddress", ...site.address },
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "Sikkim Professional University" },
         { "@type": "EducationalOrganization", name: "Sheryians Coding School" },
@@ -52,7 +52,11 @@ export function personJsonLd() {
         recognizedBy: { "@type": "Organization", name: "Sheryians Coding School" },
         dateCreated: "2025-12-11",
       },
-      worksFor: { "@id": `${site.url}/#business` },
+      worksFor: [
+        { "@id": `${site.url}/#business` },
+        { "@type": "Organization", "@id": `${vzualvibe.url}/#business`, name: vzualvibe.name, url: vzualvibe.url },
+      ],
+      workLocation: { "@type": "Place", name: "Gorakhpur, Uttar Pradesh, India", address: { "@type": "PostalAddress", ...site.address } },
     },
     // local business: what Google uses for "video editor in Gorakhpur" style searches
     {
@@ -65,8 +69,13 @@ export function personJsonLd() {
       image: abs("/opengraph-image.jpg"),
       logo: abs("/logos/vzualvibe.png"),
       email: person.email,
+      telephone: vzualvibe.phone,
+      foundingDate: vzualvibe.founded,
+      priceRange: "₹₹",
       founder: { "@id": `${site.url}/#person` },
-      address: { "@type": "PostalAddress", addressLocality: site.geo.city, addressRegion: "Uttar Pradesh", addressCountry: "IN" },
+      parentOrganization: { "@id": `${vzualvibe.url}/#business` },
+      hasMap: `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}`,
+      address: { "@type": "PostalAddress", ...site.address },
       geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
       areaServed: [
         { "@type": "City", name: "Gorakhpur" },
@@ -75,7 +84,7 @@ export function personJsonLd() {
         "Worldwide",
       ],
       knowsLanguage: ["en", "hi"],
-      sameAs: socials.map((s) => s.href),
+      sameAs: [vzualvibe.url, vzualvibe.instagram, ...socials.map((s) => s.href)],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Services",
@@ -86,6 +95,19 @@ export function personJsonLd() {
           "Social media management",
         ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Gorakhpur, India and worldwide" } })),
       },
+    },
+    // tells Google the home page is a profile of a person, which earns the name a richer result
+    {
+      "@type": "ProfilePage",
+      "@id": `${site.url}/#profile`,
+      url: site.url,
+      name: site.title,
+      description: site.description,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${site.url}/#website` },
+      mainEntity: { "@id": `${site.url}/#person` },
+      about: { "@id": `${site.url}/#business` },
+      primaryImageOfPage: abs("/images/about-portrait.jpg"),
     },
     {
       "@type": "WebSite",
@@ -122,6 +144,8 @@ export function llmsTxt() {
   return `# ${person.name}
 
 > ${person.name} is a ${person.roles.join(", ").toLowerCase()} from ${person.location}. ${person.summary} About 2.5 years of video editing (agency roles and freelance), hundreds of videos edited, four live client websites, and founder of ${vzualvibe.name}, an online video and web agency.
+
+Based in ${site.address.streetAddress}, ${site.address.addressLocality} ${site.address.postalCode}, ${site.address.addressRegion}, India. Works with businesses in Gorakhpur in person and with clients across India and abroad online. Agency website: ${vzualvibe.url}
 
 ## Sections
 
@@ -177,7 +201,7 @@ export function fullMarkdown() {
   Object.entries(stack).forEach(([g, list]) => L.push(`- ${g}: ${list.join(", ")}`));
   L.push("");
 
-  L.push(`## ${vzualvibe.name}`, "", vzualvibe.intro, "", `Mission: ${vzualvibe.mission}.`, "");
+  L.push(`## ${vzualvibe.name}`, "", vzualvibe.intro, "", `Mission: ${vzualvibe.mission}.`, "", `Website: ${vzualvibe.url}`, "");
   vzualvibe.services.forEach((s) => L.push(`- **${s.title}** — ${s.body}`));
   L.push("");
 
